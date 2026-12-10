@@ -35,7 +35,7 @@ Status words: **Planned** (contract only) → **Implemented** (code and tests me
 | F-07 | Released | `docs/sprints/sprint-2/README.md` 4.4 | PR #52 | `v0.4.0-sprint2` | Migration 002 |
 | F-08 | Released | `docs/sprints/sprint-2/README.md` 4.6 | PR #53 | `v0.4.0-sprint2` | AC-54 is a manual check; DEF-02 known limitation |
 | F-09 | Implemented | `docs/sprints/sprint-3/README.md` 1 | PR #56 (into `sprint-3-staging`) | planned `v0.5.0-rc1` | AC-60 is a manual check on the deployed release |
-| F-10 | Planned | `docs/sprints/sprint-3/README.md` 2 | – | planned `v1.0.0` | `docs/sprints/sprint-3/remaining-work.md` |
+| F-10 | Implemented | `docs/sprints/sprint-3/README.md` 2 | Issue #59 (`feature/F-10-summary`) | planned `v1.0.0` | AC-61..AC-64 Passed; AC-65 manual on deployed `v1.0.0` (D-33) |
 | F-11 | Planned | `docs/sprints/sprint-3/README.md` 3 | – | planned `v1.0.0` | NFR-04 on GCP is checked at each release until AC-68 |
 
 ## 2. Feature descriptions
