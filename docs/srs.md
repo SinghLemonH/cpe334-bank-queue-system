@@ -6,7 +6,7 @@
 | **Theme** | 9 Queue and Service Management System |
 | **Context** | Bank Branch Queue System |
 | **Team** | Wichitchai Suwanno (67070503439), Wathit Tritsananawakit (67070503495) |
-| **Document version** | 1.2 (27 Nov 2026), baseline for Project Deliverable 2 (1.0 5 Nov 2026 for Deliverable 1; history in section 12) |
+| **Document version** | 1.3 (10 Dec 2026), final release `v1.0.0` (1.2 27 Nov 2026 for Deliverable 2; 1.0 5 Nov 2026 for Deliverable 1; history in section 12) |
 | **Related documents** | `docs/features.md`, `docs/traceability.md`, `docs/system-sds.md`, `docs/sprints/plan.md` |
 
 Requirement IDs (FR, BR, NFR), decision IDs (D-), and question IDs (Q-) are stable. They are never renumbered or reused. Items still waiting for instructor or TA confirmation are marked **Open** in section 11. Everything else is decided.
@@ -221,20 +221,23 @@ IDs are grouped by sprint, so numbering is not sequential in the table. Allocati
 | D-28 | Product | Cancel, no-show and expire set `ended_at` to the Clock time. | Every terminal status has an end time, which the service summary (FR-11) needs. |
 | D-29 | Product | New error codes: 409 `NO_SHOW_TOO_EARLY` (BR-12) and 409 `COUNTER_BUSY` (BR-13). | Distinct rejection reasons, so the UI shows the right message. |
 | D-30 | Product | Entry response v2 adds `counterLabel: string \| null`. | FR-09: the customer must know which counter to go to. |
+| D-31 | Process | The Deliverable 2 rule "no new features during exams (1 to 11 Dec)" is dropped for F-10 (service summary). | FR-11 is a baseline requirement and the brief says disclosure does not count as functionality. F-10 is small: one read-only endpoint, one page, no migration. |
+| D-32 | Process | The final demo video is at most 4 minutes. Resolves Q-05. | The brief gives 10 minutes in one section and 4 minutes in another; 4 minutes meets both. |
+| D-33 | Process | Compressed final schedule (9 to 13 Dec): TEST-65 (summary UI) is a manual check on the deployed `v1.0.0`; AC-69 is a checklist only, with no UI fixes; missing states are disclosed in `docs/known-limitations.md` and AC-69 is reported as Incomplete if any state is missing. | Work started on 9 Dec instead of 5 Dec; the time goes to the release, UAT and evidence. |
 
 ---
 
 ## 11. Open questions and their resolution
 
-Working defaults are used until the question is answered. Answers will be recorded here with the date and a new decision ID. **Status on 27 Nov 2026:** no answer has been received for Q-01, Q-02 or Q-03. F-05 and F-09 run on the configurable defaults below; these defaults are not confirmed rules.
+Working defaults are used until the question is answered. Answers will be recorded here with the date and a new decision ID. **Status on 10 Dec 2026 (final release):** no answer is recorded for Q-01, Q-02 or Q-03; the defaults are kept for `v1.0.0`. F-05 and F-09 run on the configurable defaults below; these defaults are not confirmed rules. If the TA answers before submission, the answer is added to the final PDF.
 
 | ID | Category | Question | Working default | Status |
 |---|---|---|---|---|
-| Q-01 | Product | Are the priority age (60) and the anti-starvation limit (3 consecutive priority calls) acceptable? Are other priority groups (disabled, pregnant customers) in scope? | Age 60 or more and limit 3; seniors only. | Open (ask TA) |
-| Q-02 | Product | Is a 2-minute grace period before no-show acceptable? | 2 minutes, configurable (`NO_SHOW_GRACE_MINUTES`). | Open (ask TA) |
+| Q-01 | Product | Are the priority age (60) and the anti-starvation limit (3 consecutive priority calls) acceptable? Are other priority groups (disabled, pregnant customers) in scope? | Age 60 or more and limit 3; seniors only. | No answer; default kept in `v1.0.0` |
+| Q-02 | Product | Is a 2-minute grace period before no-show acceptable? | 2 minutes, configurable (`NO_SHOW_GRACE_MINUTES`). | No answer; default kept in `v1.0.0` |
 | Q-03 | Privacy | Is storing a synthetic `date_of_birth` acceptable? | Yes, with the privacy handling in section 8. | Open (ask TA) |
 | Q-04 | Delivery | Is an external Supabase PostgreSQL acceptable for the Lab 5 GCP deployment, or must Cloud SQL be used? | Supabase session pooler; Cloud SQL as fallback. | Open (ask TA) |
-| Q-05 | Process | Final demo video length: 4 minutes (Final handout) or 10 minutes (group specification)? | Aim for 4 minutes or less. | Open (ask TA) |
+| Q-05 | Process | Final demo video length: 4 minutes (Final handout) or 10 minutes (group specification)? | Aim for 4 minutes or less. | Decided by the team: D-32 (≤ 4 minutes) |
 | Q-06 | Delivery | Exact PostgreSQL major version of the Supabase project, to match docker-compose. | PostgreSQL 17 locally. | Open (check in Lab 5) |
 | Q-07 | Delivery | Node.js major version for both machines. | Node 24 LTS (`.nvmrc`); Node 22 also accepted by `engines`. | Open (confirm when scaffolding) |
 | Q-08 | Process | Repository visibility (public, or private with TA collaborators) and availability of branch protection. | Decide before Lab 5. | Open |
@@ -250,3 +253,4 @@ Working defaults are used until the question is answered. Answers will be record
 | 1.0 | 5 Nov 2026 | Initial baseline for Deliverable 1. No approved scope changes yet. |
 | 1.1 | 26 Nov 2026 | Lab 7 CR-01: BR-02 and D-03 changed from one active entry per queue to one per customer per day across all queues. |
 | 1.2 | 27 Nov 2026 | Baseline for Deliverable 2. Added decisions D-25 to D-30 (sprint staging branches, release tag names, end-of-day scope, `ended_at`, new error codes, `counterLabel`); D-24 marked superseded in practice. A-06 revised to people ahead v2 (Sprint 3 contract, section 1.3); A-08 updated for end-of-day; glossary adds End of day. Q-01, Q-02 and Q-03 still Open. No requirement (FR, BR, NFR) was added, removed or renumbered. |
+| 1.3 | 10 Dec 2026 | Final release `v1.0.0`. Added decisions D-31 (F-10 during exams), D-32 (video ≤ 4 minutes, resolves Q-05) and D-33 (compressed schedule: TEST-65 manual, AC-69 checklist only, no UI fixes). Q-01 and Q-02: no answer, defaults kept. No requirement (FR, BR, NFR) was added, removed or renumbered. |

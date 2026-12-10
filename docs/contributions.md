@@ -34,3 +34,26 @@ Same students. Issue numbers marked `#?` are filled in when the PR is opened. Cl
 | L5-4 | #? | this PR, then the release PR | B | A | `/api/version`, version footer, smoke test checks the deployed commit, release procedure, then `main` and tag `v0.2.0-lab5` |
 
 Both students deployed: A ran the first deploy from Cloud Shell (L5-3); B owns the GCP project and runs the first pipeline release (L5-4).
+
+# Contributions (Lab 6 fixes, Lab 7, Sprint 2, Sprint 3 and the final release)
+
+Added 10 Dec 2026 (#60). Same students: A = SinghLemonH (Wichitchai Suwanno), B = WATHITx (Wathit Tritsananawakit). "Author" is the author of the commits on the branch (from `git log`); "Merged by" is the student who pressed Merge on GitHub, after the review recorded on the PR. Every PR was merged with a merge commit (D-23). Every feature and docs PR in this table was merged by the other student.
+
+| Work | Issue | PR | Author | Merged by | What |
+|---|---|---|---|---|---|
+| Lab 6 fixes | #39, #40 | #41 | B | A | Mobile layout fixes found by the partner team's UAT, with a regression E2E |
+| Lab 7 CR-01 | – | #43 | B | A | BR-02 v2: one active ticket per customer per day across queues (TDD TEST-12 v2) |
+| Lab 5/6/7 releases | – | #36, #42, #44 | B | A / B | `Lab5-staging` → `main`, tags `v0.2.0-lab5`, `v0.3.0-lab7` |
+| Sprint 2 and 3 contracts | – | #51 | B | A | Contracts F-04..F-11, Sprint 2 and Sprint 3 STS |
+| F-07 counters + F-06 board | – | #52 | A | B | Migration 002, counters, `/board`, TDD TEST-43 |
+| F-04 cancel, F-05 no-show, F-08 open/close and end-of-day | – | #53 | B | A | Lifecycle endpoints and UI, TDD TEST-38 |
+| Sprint 2 release | – | #54, #55 | B (version label); A + B (content) | A | `v0.4.0-sprint2` |
+| F-09 priority lane | – | #56 | A | B | Priority lane, ordering policy, badge, TDD TEST-57 |
+| Deliverable 2 baseline | – | #57 | B | A | SRS 1.2, features 1.1, SDS 1.2, traceability 2.0, remaining work, rc1 label |
+| rc1 release | – | #58 | A + B | A | `v0.5.0-rc1` |
+| F-10 service summary (S3-3) | #59 | #63 | A | B | API, `/operator/summary`, TEST-61..TEST-64 + UT-09, TDD TEST-61 |
+| F-11 hardening, final docs, `1.0.0` label (S3-4) | #60 | PR-2 | B | A | TEST-66 access sweep, TEST-67 latency, TEST-69 checklist, final docs |
+| Release `v1.0.0` (S3-5) | #61 | release PR | A | – | Final regression, tag, deploy (recorded in the final PDF) |
+| Final checks, UAT, video, PDF (S3-6) | #62 | none | A + B | – | Deployed checks, independent UAT, video, PDF (recorded in the final PDF) |
+
+Planning for the final delivery (team spec, the four Issues #59..#62, milestone "Final release v1.0.0 (13 Dec)") was written by B and shared with A on 10 Dec.

@@ -1,30 +1,31 @@
-# Remaining work after the release candidate (Deliverable 2, Part C)
+# Final status of the remaining work (Final Delivery)
 
-**Written:** 27 Nov 2026 (plan Issue S3-2) · **Baseline:** `v0.5.0-rc1` (Sprint 1, Sprint 2, F-09) · **Final release:** `v1.0.0` on Sun 13 Dec 2026
+**First written:** 27 Nov 2026 (plan Issue S3-2) as the remaining work after `v0.5.0-rc1` · **Rewritten:** 10 Dec 2026 (#60, S3-4) as a final status table · **Final release:** `v1.0.0`, submitted Sun 13 Dec 2026
 **Owners:** A = SinghLemonH (Wichitchai Suwanno), B = WATHITx (Wathit Tritsananawakit)
 
-The "Current status" column is the state before the rc1 tag; it is confirmed from the CI run on the rc1 commit and updated in a docs-only commit on `sprint-3-staging` (`docs/traceability.md` section 7). Status words are the same as the STS: Planned, In progress, Implemented, Passed, Accepted.
+Every item from the 27 Nov list is either **Done** (with the evidence) or **Disclosed** (not done, and written in `docs/known-limitations.md` or the traceability coverage gaps). Items that run on the deployed `v1.0.0` are **Scheduled** with their Issue until the final PDF records them. Nothing is dropped silently.
 
-## 1. Remaining work
+| Item | Final status | Evidence or disclosure | Owner |
+|---|---|---|---|
+| F-10 Service summary (AC-61..AC-64) | Done | PR #63 (Issue #59): API, `/operator/summary`, TEST-61..TEST-64 + UT-09; TDD red `518e623`, green `fb74d35` | A |
+| F-10 AC-65 summary UI | Scheduled (manual, D-33) | Deployed `v1.0.0` check in S3-6 (#62) | A |
+| F-11 AC-66 access sweep | Done | `apps/api/test/integration/f11-access-sweep.spec.ts`, 65 cases, Passed (traceability R4) | B |
+| F-11 AC-67 NFR-06 latency | Done | `docs/sprints/sprint-3/evidence/TEST-67-latency.txt`: p95 13.1 ms < 500 ms (local) | B |
+| F-11 AC-69 loading, empty and error states | Disclosed (Incomplete) | `TEST-69-checklist.md`: 10 of 17 cells present, 7 EN only (UI-01..UI-07); no UI fixes (D-33) | B |
+| F-11 AC-68 NFR-04 on the final release | Scheduled | Ticket on rc1 before the release merge (S3-5, #61), checked on `v1.0.0` (S3-6, #62) | A (ticket), B (check) |
+| F-11 AC-70 final regression | Scheduled | Final staging regression + CI on the `v1.0.0` merge commit (S3-5, #61) | A |
+| F-09 AC-60 priority badge (manual) | Scheduled | Not recorded on rc1; deployed `v1.0.0` check in S3-6 (#62) | A |
+| F-05 AC-41 no-show button (manual) | Scheduled | Deployed `v1.0.0` check on queue L in S3-6 (#62) | B |
+| F-08 AC-54 open/close and end-of-day (manual) | Scheduled | Deployed `v1.0.0` check on queue **L** only in S3-6 (#62) | B |
+| NFR-04 persistence across the rc1 redeploy | Disclosed | Not recorded; replaced by AC-68 on `v1.0.0` | A |
+| DEF-02 join during end-of-day | Disclosed | Accepted known limitation, workaround documented | – |
+| Q-01, Q-02 (priority age and streak, no-show grace) | See SRS section 11 | Configurable defaults; TA answer status in SRS v1.3 | A |
+| UAT re-tests (Lab 6 #39, #40) | Scheduled | Independent UAT on `v1.0.0` (S3-6, #62), recorded in the final PDF | A + B |
+| Version label `1.0.0` | Done | Last commit of PR-2 (three files) | B |
+| Final docs (SRS, SDS, features, traceability, STS, limitations, contributions, AI use, README) | Done | PR-2 (#60) | B |
 
-| Feature / AC or defect | Current status (before rc1) | Remaining action | Depends on | Owner | Target |
-|---|---|---|---|---|---|
-| F-09 AC-60 Priority badge (TEST-60, manual) | Implemented (PR #56); not checked on a deployed release | Screenshots on the deployed rc1 (customer1 on `/my-ticket`, `/operator`, `/board`) into `docs/sprints/sprint-3/evidence/manual-checks.md` | rc1 deployed | A | Sun 29 Nov |
-| F-05 AC-41 No-show button (TEST-41, manual) | Implemented in `v0.4.0-sprint2`; manual check not run | Run on the deployed release (queue D or L, customer2), record in `docs/sprints/sprint-2/evidence/manual-checks.md` | rc1 deployed | B | Sun 29 Nov |
-| F-08 AC-54 Open/close and end-of-day screens (TEST-54, manual) | Implemented in `v0.4.0-sprint2`; manual check not run | Run on the deployed release on queue **L** (never O before the persistence check) | rc1 deployed | B | Sun 29 Nov |
-| NFR-04 on GCP (persistence across the rc1 redeploy) | Persistence ticket: customer3 joins queue O on the deployed `v0.4.0-sprint2` **before** the rc1 release PR is merged; record the entry id | After the rc1 deploy: `GET /api/entries/<id>` still returns the ticket with the same number and status; then cancel it | ticket created before the rc1 deploy | A | Sat 28 Nov (ticket), Sun 29 Nov (check) |
-| F-10 AC-61..AC-65 Service summary | Contract only; Planned | `GET /api/queues/:code/summary`, `/operator/summary`, TEST-61..TEST-65 | F-04, F-05 (released) | A | Mon 30 Nov |
-| F-11 AC-66 Access sweep | Planned (TEST-06 already covers the Sprint 1 and 2 endpoints) | Extend TEST-06 into a role and owner table for every endpoint of Sprints 1 to 3 | F-10 endpoint merged | B | Mon 30 Nov |
-| F-11 AC-67 NFR-06 latency | Planned | `scripts/latency.mjs`, 50 sequential joins by 50 test customers, p95 < 500 ms; save the output | none | B | Mon 30 Nov |
-| F-11 AC-69 Error and empty states | Planned | Checklist per screen (ui-spec 5); small UI fixes | F-10 UI merged | B | Sat 12 Dec |
-| F-11 AC-68 NFR-04 on the final release | Planned | Persistence check across the `v1.0.0` redeploy | final release | B | Sun 13 Dec |
-| DEF-02 Join during end-of-day | Accepted known limitation | None in scope; re-check if time allows | – | B | – (documented in `docs/known-limitations.md`) |
-| Q-01, Q-02 (priority age and streak, no-show grace) | Open; configurable defaults in use | Ask the TA; record the answer as a new decision in the SRS | TA reply | A | before Sat 12 Dec |
-| UAT re-tests (Lab 6 #39, #40) | Fixed in `v0.3.0-lab7`, regression test passing | Re-run the accepted UAT cases on the final candidate | all fixes merged | A + B | Sat 12 Dec |
-| Final release AC-70 | Planned | Full regression on the final commit, tag `v1.0.0`, deploy, demo video, final PDF | everything above | A + B | Sun 13 Dec |
+## Rules kept to the end
 
-## 2. Rules for the remaining time
-
-- **Exam period 1 to 11 Dec:** no new features, defect fixes only. The targets above avoid that period on purpose. Each student checks their own exam timetable before the Deliverable 2 PDF is built and moves any target that clashes; the PDF shows the final dates.
-- After `v0.5.0-rc1`, **nothing is merged into `main` until `v1.0.0`**, so the deployed version keeps matching the submitted tag. Work after rc1 goes to `sprint-3-staging` through reviewed PRs.
-- F-10 and F-11 follow the contracts in `README.md` sections 2 and 3 and the STS. A change to a contract gets a version-history row first.
+- Nothing is merged into `main` except the `v1.0.0` release PR, and a `v1.0.1` release only for a Critical or High defect found in UAT.
+- Code freeze when PR-2 is merged (Fri 11 Dec 23:59). After that only the release PR, and a fix PR for a Critical or High defect.
+- A test is never reported as Passed without a run; Incomplete and Scheduled items stay visible in the PDF.
