@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import Link from 'next/link';
 import { api, ApiError, EntryStatus, QueueEntry, QueueSummary } from '@/lib/api';
 import { FriendlyMessage, messageFor, messageForDesk } from '@/lib/errors';
 import { AlertCircleIcon, ArrowRightIcon, ClockIcon, SpinnerIcon, TicketIcon } from '@/components/icons';
@@ -125,8 +126,20 @@ export default function OperatorPage() {
 
   return (
     <section>
-      <h1 className="text-2xl font-bold tracking-tight text-stone-900">Service desk</h1>
-      <p className="mt-1 text-xs text-stone-500">เรียกคิว เริ่มให้บริการ และปิดงาน อัปเดตทุก 5 วินาที</p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight text-stone-900">Service desk</h1>
+          <p className="mt-1 text-xs text-stone-500">เรียกคิว เริ่มให้บริการ และปิดงาน อัปเดตทุก 5 วินาที</p>
+        </div>
+        <Link
+          href="/operator/summary"
+          data-testid="operator-summary-link"
+          className={`${secondaryButton} inline-flex items-center gap-2`}
+        >
+          <span>Service summary</span>
+          <span className="text-xs text-stone-500">สรุปผล</span>
+        </Link>
+      </div>
 
       {loading && <p className="mt-8 text-sm text-stone-500">Loading...</p>}
 

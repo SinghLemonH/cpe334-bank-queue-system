@@ -19,6 +19,18 @@ export interface QueueSummary {
   waitingCount: number;
 }
 
+/** F-10 Service summary response (docs/sprints/sprint-3/README.md section 2). */
+export interface ServiceSummary {
+  queueCode: string;
+  from: string;
+  to: string;
+  servedCount: number;
+  averageWaitSeconds: number | null;
+  averageServiceSeconds: number | null;
+  noShowCount: number;
+  cancelCount: number;
+}
+
 export type EntryStatus = 'WAITING' | 'CALLED' | 'SERVING' | 'COMPLETED' | 'CANCELLED' | 'NO_SHOW' | 'EXPIRED';
 
 /** Entry shape (Sprint 1 README 3.4; Sprint 2 README 3.3 adds counterLabel). */
@@ -85,4 +97,10 @@ function safeJson(text: string): unknown {
 /** Landing page per role after login (AC-08). */
 export function homeFor(role: Role): string {
   return role === 'OPERATOR' ? '/operator' : '/queues';
+}
+
+/** F-10: fetch service summary for an assigned queue and inclusive date range. */
+export function getServiceSummary(code: string, from: string, to: string): Promise<ServiceSummary> {
+  const qs = new URLSearchParams({ from, to }).toString();
+  return api<ServiceSummary>(`/queues/${encodeURIComponent(code)}/summary?${qs}`);
 }

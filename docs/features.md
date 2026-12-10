@@ -1,6 +1,6 @@
 # Feature Inventory: Bank Branch Queue System
 
-Version 1.1 (27 Nov 2026; 1.0 5 Nov 2026). 1.1 adds the status of each feature at Deliverable 2 (section 1.1). The feature set, numbering and requirement allocation are unchanged. Requirement definitions are in `docs/srs.md`. The requirement-to-feature-to-test mapping is in `docs/traceability.md`. Sprint allocation and rationale are in `docs/sprints/plan.md`.
+Version 1.2 (10 Dec 2026; 1.1 27 Nov 2026; 1.0 5 Nov 2026). 1.2 gives the final status of every feature before `v1.0.0` (section 1.1) and the delivered F-10 and F-11 scope. 1.1 added the status at Deliverable 2. The feature set, numbering and requirement allocation are unchanged. Requirement definitions are in `docs/srs.md`. The requirement-to-feature-to-test mapping is in `docs/traceability.md`. Sprint allocation and rationale are in `docs/sprints/plan.md`.
 
 ## 1. Feature summary
 
@@ -20,7 +20,7 @@ Version 1.1 (27 Nov 2026; 1.0 5 Nov 2026). 1.1 adds the status of each feature a
 
 Enabling work that is not a feature (no FR/BR): documentation baseline (Issue #1), Sprint 1 contracts (Issue #2) and the monorepo scaffold (Issue #3). They are listed in `docs/sprints/plan.md`.
 
-### 1.1 Status at Deliverable 2 (27 Nov 2026)
+### 1.1 Final status (10 Dec 2026, before the `v1.0.0` release)
 
 Status words: **Planned** (contract only) → **Implemented** (code and tests merged to a staging branch) → **Released** (in a tagged release on `main`, tests passed in the release run). Test results per AC are in `docs/traceability.md`.
 
@@ -34,9 +34,9 @@ Status words: **Planned** (contract only) → **Implemented** (code and tests me
 | F-06 | Released | `docs/sprints/sprint-2/README.md` 4.5 | PR #52 | `v0.4.0-sprint2` | |
 | F-07 | Released | `docs/sprints/sprint-2/README.md` 4.4 | PR #52 | `v0.4.0-sprint2` | Migration 002 |
 | F-08 | Released | `docs/sprints/sprint-2/README.md` 4.6 | PR #53 | `v0.4.0-sprint2` | AC-54 is a manual check; DEF-02 known limitation |
-| F-09 | Implemented | `docs/sprints/sprint-3/README.md` 1 | PR #56 (into `sprint-3-staging`) | planned `v0.5.0-rc1` | AC-60 is a manual check on the deployed release |
-| F-10 | Planned | `docs/sprints/sprint-3/README.md` 2 | – | planned `v1.0.0` | `docs/sprints/sprint-3/remaining-work.md` |
-| F-11 | Planned | `docs/sprints/sprint-3/README.md` 3 | – | planned `v1.0.0` | NFR-04 on GCP is checked at each release until AC-68 |
+| F-09 | Released | `docs/sprints/sprint-3/README.md` 1 | PR #56; release PR #58 | `v0.5.0-rc1` (`32e0737`) | AC-60 is a manual check on the deployed `v1.0.0` (S3-6) |
+| F-10 | Implemented | `docs/sprints/sprint-3/README.md` 2 | PR #63 (Issue #59) into `sprint-3-staging` | planned `v1.0.0` | AC-61..AC-64 Passed; AC-65 manual on deployed `v1.0.0` (D-33) |
+| F-11 | Implemented | `docs/sprints/sprint-3/README.md` 3 | PR-2 (Issue #60) into `sprint-3-staging` | planned `v1.0.0` | AC-66, AC-67 Passed; AC-69 **Incomplete** (7 states EN only, D-33); AC-68, AC-70 run at the release (#61, #62) |
 
 ## 2. Feature descriptions
 
@@ -98,6 +98,8 @@ An operator views, for an assigned queue and date range, the served count, avera
 ### F-11 Hardening (Sprint 3)
 
 Cross-cutting completion work: an access sweep (401, 403 and 404 verified for every Sprint 2 and 3 endpoint), the NFR-06 latency measurement, the NFR-04 persistence check on the GCP deployment, friendly error and empty states, and a final regression run.
+
+**Delivered (10 Dec 2026):** a table-driven sweep of all 18 endpoints of Sprints 1 to 3 for six actors (`f11-access-sweep.spec.ts`, AC-66); a local latency script with 50 test customers (`scripts/latency.mjs`, `seed:latency`, AC-67, p95 13.1 ms); a loading/empty/error checklist for six screens (AC-69, Incomplete: seven states have no Thai text, no UI fixes per D-33); the version label `1.0.0`. AC-68 and AC-70 are run at the release (#61, #62).
 
 ## 3. Dependency graph
 

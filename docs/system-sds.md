@@ -1,6 +1,6 @@
 # System-Level SDS: Bank Branch Queue System
 
-Version 1.2 (27 Nov 2026; 1.1 26 Nov 2026; 1.0 5 Nov 2026). 1.1: Lab 7 CR-01 join step 2 (BR-02 v2). 1.2: current design at Deliverable 2: migration 002, Sprint 2 and F-09 transactions, endpoint list v2, entry response v2, new error codes, branches and tags (D-25 to D-30); change list in section 10. Requirements are defined in `docs/srs.md`. Feature allocation is in `docs/features.md`. Detailed endpoint, screen and test contracts per feature are written in `docs/sprints/sprint-N/` before each feature is implemented; this document defines the conventions they follow.
+Version 1.3 (10 Dec 2026; 1.2 27 Nov 2026; 1.1 26 Nov 2026; 1.0 5 Nov 2026). 1.3: final design for `v1.0.0`: F-10 summary read model, no migration 003, access sweep, latency tooling, tags; change list in section 10. 1.1: Lab 7 CR-01 join step 2 (BR-02 v2). 1.2: current design at Deliverable 2: migration 002, Sprint 2 and F-09 transactions, endpoint list v2, entry response v2, new error codes, branches and tags (D-25 to D-30); change list in section 10. Requirements are defined in `docs/srs.md`. Feature allocation is in `docs/features.md`. Detailed endpoint, screen and test contracts per feature are written in `docs/sprints/sprint-N/` before each feature is implemented; this document defines the conventions they follow.
 
 ---
 
@@ -239,6 +239,8 @@ Every other pair is rejected with `INVALID_TRANSITION` and changes no data (BR-0
 
 **Open/close and end-of-day (F-08).** `PATCH /api/queues/:code { isOpen }` updates the flag of an assigned queue. End-of-day runs in one transaction: lock the queue row, close the queue, set today's WAITING and CALLED entries to EXPIRED with `ended_at`, and return `{ queue, expiredCount }`. Known limitation DEF-02: a join that commits while end-of-day runs can leave one WAITING entry; running end-of-day again expires it (`docs/known-limitations.md`).
 
+**Service summary (F-10, Sprint 3, read only).** `GET /api/queues/:code/summary?from=&to=`: the session guard (401) and the roles guard (customer 403) run first, then `SummaryQueryDto` validates both dates (`YYYY-MM-DD`, real calendar dates, `from <= to`, span at most 31 days; 400 `VALIDATION_FAILED`), then the service loads the queue (404) and checks the assignment (403 `FORBIDDEN`). One aggregate query over `queue_entries` of that queue with `queue_date BETWEEN from AND to` returns: served = COMPLETED count; average wait = mean of `called_at - joined_at` over COMPLETED and NO_SHOW entries that were called; average service = mean of `ended_at - started_at` over COMPLETED entries; no-show and cancel counts. Averages are rounded to whole seconds and are `null` when nothing qualifies. No transaction and no lock: it reads committed rows only and changes nothing.
+
 **Priority ordering (F-09, Sprint 3).** `PriorityOrderingPolicy` implements the `QueueOrderingPolicy` interface from Sprint 1: PRIORITY before REGULAR, FIFO by `seq` inside a lane, and one REGULAR entry after `PRIORITY_STREAK_LIMIT` consecutive PRIORITY calls when both lanes wait (BR-14). With only REGULAR entries it behaves exactly like `FifoOrderingPolicy`, which is no longer wired.
 
 ### 2.5 Database setup, migrations and seed
@@ -250,7 +252,7 @@ Every other pair is rejected with `INVALID_TRANSITION` and changes no data (BR-0
 | Seed demo data | `npm run db:seed` | Idempotent; can be re-run safely |
 | Reset | `npm run db:reset` | Development only |
 
-Migrations: 001 `1730800000000-InitMigration` (Sprint 1); 002 `1732600000000-Counters` (Sprint 2, released in `v0.4.0-sprint2`) adds `counters`, `queue_entries.counter_id` and `uq_counter_active_entry`, with a `down()` that was tested. F-09 needs no migration. 003 (a reporting index on queue, date and status) is **not planned**; it is added only if the F-10 summary query is measurably slow. The deploy job runs migrate and seed on every deploy.
+Migrations: 001 `1730800000000-InitMigration` (Sprint 1); 002 `1732600000000-Counters` (Sprint 2, released in `v0.4.0-sprint2`) adds `counters`, `queue_entries.counter_id` and `uq_counter_active_entry`, with a `down()` that was tested. F-09 and F-10 need no migration. **No migration 003 in `v1.0.0`:** the F-10 summary filters on `queue_id` and `queue_date`, which the existing unique index `uq_entry_number` (queue, date, seq) already leads with. A reporting index was to be added only if the query were measurably slow; nobody measured it as slow, so it was not added. The deploy job runs migrate and seed on every deploy.
 
 Seed data is synthetic and reproducible:
 
@@ -313,9 +315,9 @@ Public board response (F-06, NFR-05): `{ generatedAt, queues: [{ code, name, isO
 | PATCH `/api/queues/:code` with `{isOpen}` | Operator (assigned) | 200 queue summary, 400, 403, 404 | 2 |
 | POST `/api/queues/:code/end-day` | Operator (assigned) | 200 `{ queue, expiredCount }`, 403, 404 | 2 |
 | GET `/api/public/board` | anyone | Per queue: code, name, open flag, waiting count, now-serving numbers with counter labels and lane | 2 |
-| GET `/api/queues/:code/summary?from=&to=` | Operator (assigned) | Summary numbers (**planned**, F-10) | 3 |
+| GET `/api/queues/:code/summary?from=&to=` | Operator (assigned) | 200 summary (`queueCode`, `from`, `to`, `servedCount`, `averageWaitSeconds`, `averageServiceSeconds`, `noShowCount`, `cancelCount`), 400, 401, 403, 404 | 3 |
 
-Call-next accepts an optional `{ counterId }` since Sprint 2 (D-22, F-03 contract v2). All endpoints above except the summary are implemented in `v0.4.0-sprint2` (Sprint 1 and 2) or on `sprint-3-staging` (the F-09 join change).
+Call-next accepts an optional `{ counterId }` since Sprint 2 (D-22, F-03 contract v2). All endpoints above are implemented: Sprint 1 and 2 in `v0.4.0-sprint2`, the F-09 join change in `v0.5.0-rc1`, the summary on `sprint-3-staging` (PR #63) for `v1.0.0`. Every endpoint is covered for every actor by the access sweep TEST-66 (`apps/api/test/integration/f11-access-sweep.spec.ts`), which is the executable form of the matrix in section 5.3.
 
 ---
 
@@ -394,6 +396,8 @@ Guards and checks run in this order, and the first failure decides the response:
 | Open or close a queue, end-of-day | 401 | 403 | assigned queues only | 2 |
 | Public board | yes (limited fields) | yes | yes | 2 |
 | Service summary | 401 | 403 | assigned queues only | 3 |
+
+This matrix is verified row by row by TEST-66 (AC-66): 18 endpoints × anonymous, owner customer, other customer, calling operator, other operator of the same queue, unassigned operator.
 
 ### 5.4 Record-level access
 
@@ -478,8 +482,8 @@ flowchart LR
 | `v0.2.0-lab5` | `e6fdff0` | Lab 5 Docker, CI/CD, GCP deployment |
 | `v0.3.0-lab7` | `cb02438` | Lab 6 fixes, Lab 7 CR-01 |
 | `v0.4.0-sprint2` | `8c5f638` | Sprint 2 (F-04..F-08) |
-| `v0.5.0-rc1` | planned | Deliverable 2 release candidate (Sprint 1, Sprint 2, F-09) |
-| `v1.0.0` | planned | Final release (13 Dec) |
+| `v0.5.0-rc1` | `32e0737` | Deliverable 2 release candidate (Sprint 1, Sprint 2, F-09) |
+| `v1.0.0` | release PR merge commit (S3-5, #61) | Final release (F-10, F-11); a `v1.0.1` only for a Critical or High defect found in UAT |
 
 After `v0.5.0-rc1`, nothing is merged into `main` until `v1.0.0`, so the deployed version keeps matching the submitted tag.
 
@@ -490,9 +494,10 @@ After `v0.5.0-rc1`, nothing is merged into `main` until `v1.0.0`, so the deploye
 | Level | Tool | Scope |
 |---|---|---|
 | Unit | Jest | Transition table v1 and v2 (UT-01, UT-06), display number, `queueDate()`, FIFO and priority ordering policies (UT-04, UT-08), no-show rule (UT-05), age and lane (UT-07) |
-| API and database integration | Jest, Supertest, real PostgreSQL | Persistence, permissions, concurrency, restart; one spec per feature (`f01`..`f09`); run in band with a truncate before each test file |
+| API and database integration | Jest, Supertest, real PostgreSQL | Persistence, permissions, concurrency, restart; one spec per feature (`f01`..`f10`) plus the F-11 access sweep (`f11-access-sweep.spec.ts`); run in band with a truncate before each test |
 | End-to-end | Playwright | Login and role redirect (E2E-01); customer joins and operator serves (E2E-02); cancel (E2E-03); counter on the public board (E2E-04); Lab 6 mobile layout; version footer |
-| Manual (screenshot) | Browser on the deployed release | TEST-41 (no-show button), TEST-54 (open/close, end-of-day), TEST-60 (priority badge) |
+| Manual (screenshot) | Browser on the deployed release | TEST-41 (no-show button), TEST-54 (open/close, end-of-day), TEST-60 (priority badge), TEST-65 (summary page, D-33), TEST-68 (persistence across the redeploy) |
+| Manual (local) | `scripts/latency.mjs`; Playwright capture `apps/web/ui-states/` | TEST-67 latency (p95 of 50 sequential joins, local only); TEST-69 loading/empty/error checklist (states forced by intercepting the data request) |
 
 Tests override the Clock with a fixed time, use a low-cost password hasher, and use `Promise.all` of real HTTP requests for the concurrency tests. Test names start with their ID (for example `TEST-11 / AC-11: ...`). Rule work follows test-first evidence: failing test, saved output, implementation, saved passing output. Per-feature test specifications are written in the Sprint contracts.
 
@@ -503,7 +508,7 @@ Tests override the Clock with a fixed time, use a low-cost password hasher, and 
 | Item | Status |
 |---|---|
 | No CSRF token (relies on `SameSite=Lax`) | Documented decision (section 5.5); token is a hardening option |
-| No login rate limiting or lockout | Out of scope for this course project; seeded accounts only |
+| No login rate limiting or lockout | Out of scope for this course project; seeded accounts only (the API has no throttler) |
 | Polling instead of push updates | Accepted (assumption A-07) |
 | SSL certificate verification against Supabase | Verify with the provider certificate if possible; if verification is disabled, record it as technical debt |
 | `SESSION_SECRET` appears in `.env.example` but the session design does not use it (tokens are random and stored hashed) | Cleanup: remove it or document its purpose |
@@ -518,4 +523,5 @@ Tests override the Clock with a fixed time, use a low-cost password hasher, and 
 |---|---|---|
 | 1.0 | 5 Nov 2026 | Baseline for Deliverable 1 |
 | 1.1 | 26 Nov 2026 | Join step 2: BR-02 v2 (Lab 7 CR-01) |
+| 1.3 | 10 Dec 2026 | F-10 summary read model and check order (2.4); no migration 003; summary row in the endpoint list; access matrix verified by TEST-66; tags rc1 and `v1.0.0`; test levels add `f10`, `f11`, latency and UI-state capture |
 | 1.2 | 27 Nov 2026 | Code organization with the Sprint 2 modules; ERD `counter_id`; state machine notes (D-27, D-28, UT-06); join step 4 (F-09 lane, `JoinQueueDto`); call-next v3; cancel, no-show, open/close and end-of-day transactions; migration list (002 done, 003 not planned); seed counters and kept `is_open`; error codes `NO_SHOW_TOO_EARLY`, `COUNTER_BUSY`, 415; entry response v2 and board response; endpoint list v2 with counters, health, ready and version; branches and tags (D-25, D-26); test levels |

@@ -1,0 +1,32 @@
+{
+  "/login": {
+    "loading": "login-loading.png\nHello\nBranch Queue!\n\nTake a number, track your turn and get served without standing in line. Tellers call, serve and complete tickets from one desk.\n\nรับบัตรคิว ติดตามลำดับ และรับบริการได้ไม่ต้องยืนรอ\n\nNOW SERVING\n\nD001\n\nDeposit &\nWithdrawal\n\n© 2026 Bank Branch Queue · CPE 334. Synthetic demo data only.\n\nBank Branch Queue\nWelcome back!\n\nSign in with your branch account. เข้าสู่ระบบด้วยบัญชีของสาขา\n\nUsername\nPassword\nSigning in...\n\nAccounts are created by the branch. Ask staff if you cannot sign in.",
+    "error": "login-error.png\nHello\nBranch Queue!\n\nTake a number, track your turn and get served without standing in line. Tellers call, serve and complete tickets from one desk.\n\nรับบัตรคิว ติดตามลำดับ และรับบริการได้ไม่ต้องยืนรอ\n\nNOW SERVING\n\nD001\n\nDeposit &\nWithdrawal\n\n© 2026 Bank Branch Queue · CPE 334. Synthetic demo data only.\n\nBank Branch Queue\nWelcome back!\n\nSign in with your branch account. เข้าสู่ระบบด้วยบัญชีของสาขา\n\nUsername\nPassword\n\nInvalid username or password.\n\nชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง\n\nSign in\n\nAccounts are created by the branch. Ask staff if you cannot sign in.",
+    "error-server": "login-error-server.png\nHello\nBranch Queue!\n\nTake a number, track your turn and get served without standing in line. Tellers call, serve and complete tickets from one desk.\n\nรับบัตรคิว ติดตามลำดับ และรับบริการได้ไม่ต้องยืนรอ\n\nNOW SERVING\n\nD001\n\nDeposit &\nWithdrawal\n\n© 2026 Bank Branch Queue · CPE 334. Synthetic demo data only.\n\nBank Branch Queue\nWelcome back!\n\nSign in with your branch account. เข้าสู่ระบบด้วยบัญชีของสาขา\n\nUsername\nPassword\n\nSomething went wrong. Please try again.\n\nเกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง\n\nSign in\n\nAccounts are created by the branch. Ask staff if you cannot sign in."
+  },
+  "/queues": {
+    "loading": "queues-loading.png\nService queues\n\nเลือกบริการแล้วกดรับบัตรคิว\n\nLoading queues...",
+    "empty": "queues-empty.png\nService queues\n\nเลือกบริการแล้วกดรับบัตรคิว\n\nNo service queues are available.",
+    "error": "queues-error.png\nService queues\n\nเลือกบริการแล้วกดรับบัตรคิว\n\nSomething went wrong. Please try again.\n\nเกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง\n\nRetry"
+  },
+  "/my-ticket": {
+    "loading": "my-ticket-loading.png\nMy ticket\n\nบัตรคิวของวันนี้ อัปเดตทุก 5 วินาที\n\nLoading...",
+    "empty": "my-ticket-empty.png\nMy ticket\n\nบัตรคิวของวันนี้ อัปเดตทุก 5 วินาที\n\nYou have no ticket today.\n\nTake a number and we will call you at the counter.\n\nTake a number",
+    "error": "my-ticket-error.png\nMy ticket\n\nบัตรคิวของวันนี้ อัปเดตทุก 5 วินาที\n\nSomething went wrong. Please try again.\n\nเกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง\n\nRetry"
+  },
+  "/operator": {
+    "loading": "operator-loading.png\nService desk\n\nเรียกคิว เริ่มให้บริการ และปิดงาน อัปเดตทุก 5 วินาที\n\nService summary\nสรุปผล\n\nLoading...",
+    "empty": "operator-empty.png\nService desk\n\nเรียกคิว เริ่มให้บริการ และปิดงาน อัปเดตทุก 5 วินาที\n\nService summary\nสรุปผล\nASSIGNED QUEUES\n\nNo queues are assigned to you.\n\nCURRENT CUSTOMER\n\nYou are not serving anyone. Press Call next.\n\nยังไม่มีลูกค้าที่กำลังให้บริการ กด Call next เพื่อเรียกคิว",
+    "error": "operator-error.png\nService desk\n\nเรียกคิว เริ่มให้บริการ และปิดงาน อัปเดตทุก 5 วินาที\n\nService summary\nสรุปผล\n\nSomething went wrong. Please try again.\n\nเกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง\n\nRetry"
+  },
+  "/operator/summary": {
+    "loading": "operator_summary-loading.png\nService summary\n\nสรุปผลการให้บริการตามคิวและช่วงวันที่\n\nBack to service desk · กลับหน้าเรียกคิว\n\nLoading assigned queues...\n\nกำลังโหลดรายการคิวที่ได้รับมอบหมาย...",
+    "empty": "operator_summary-empty.png\nService summary\n\nสรุปผลการให้บริการตามคิวและช่วงวันที่\n\nBack to service desk · กลับหน้าเรียกคิว\nQueue · คิว\nD — Deposit & Withdrawal\nFrom · ตั้งแต่วันที่\nTo · ถึงวันที่\nShow · แสดง\n\nNo tickets in this range\n\nไม่มีรายการคิวในช่วงวันที่ที่เลือก\n\nQUEUE D · 2026-12-10 TO 2026-12-10\n\nServedให้บริการแล้ว\t0\nAverage waitเวลารอเฉลี่ย (m:ss)\t–\nAverage serviceเวลาให้บริการเฉลี่ย (m:ss)\t–\nNo-showไม่มาแสดงตัว\t0\nCancelledยกเลิก\t0",
+    "error": "operator_summary-error.png\nService summary\n\nสรุปผลการให้บริการตามคิวและช่วงวันที่\n\nBack to service desk · กลับหน้าเรียกคิว\nQueue · คิว\nD — Deposit & Withdrawal\nFrom · ตั้งแต่วันที่\nTo · ถึงวันที่\nShow · แสดง\n\nSomething went wrong. Please try again.\n\nเกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง"
+  },
+  "/board": {
+    "loading": "board-loading.png\nLoading service board…\n\nกำลังโหลดจอแสดงคิวบริการ…",
+    "empty": "board-empty.png\nNow Servingกำลังให้บริการ\n\nLive Queue & Counter Display · จอแสดงหมายเลขคิวและช่องบริการ\n\nUpdated: 14:25:58\n\nNo service queues available.\n\nยังไม่มีรายการคิวเปิดให้บริการ",
+    "error": "board-error.png\nSomething went wrong. Please try again.\n\nเกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง\n\nRetry / ลองใหม่"
+  }
+}
