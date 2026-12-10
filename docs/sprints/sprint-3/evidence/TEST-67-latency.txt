@@ -1,0 +1,19 @@
+TEST-67 / AC-67 (NFR-06) join latency
+Date:          2026-12-10T07:23:31.259Z
+Commit:        00a0b9e2f72ee4b6e032f41b08f0f5dd355f2a05
+Node:          v24.14.0
+Postgres:      postgres (PostgreSQL) 17.11
+Endpoint:      POST http://localhost:3001/api/queues/D/entries (API directly, not through the Next.js proxy)
+Method:        50 sequential joins, one per user (loadtest01..loadtest50); login and cancel not timed
+count:         50
+min:           7.7 ms
+p50:           8.5 ms
+p95:           13.1 ms   (nearest rank: sorted index ceil(0.95 x 50) - 1 = 47)
+max:           16.4 ms
+Target:        p95 < 500 ms
+Result:        PASS
+All samples (ms, in call order): 16.4, 8.9, 8.2, 8.2, 8.7, 9.3, 8.8, 8.5, 8.5, 8.2, 7.9, 8.5, 8.6, 8.3, 7.8, 8.7, 8.9, 8.7, 8.2, 7.7, 8.9, 7.8, 8.6, 8.2, 8.4, 8.1, 9.1, 11.3, 9.7, 10.2, 10.7, 14.2, 13.1, 12.6, 10.7, 10.2, 9.7, 9.7, 8.1, 8.5, 8.2, 8.4, 7.8, 8.6, 8.3, 8.1, 8.2, 8.4, 7.9, 7.9
+Environment:   local Windows 10 laptop; Postgres 17 in Docker Desktop (queue_postgres); API built with
+               `nest build` and run as `node dist/src/main.js` on port 3001; single API instance, no other load.
+Note:          second run of the day (the first run, same commit content minus the SHA fallback, gave p95 9.9 ms);
+               this run is the recorded result. Production (Cloud Run + Supabase) was not measured.
