@@ -92,12 +92,25 @@ export const JOIN_FORBIDDEN: FriendlyMessage = {
   th: 'เฉพาะลูกค้าเท่านั้นที่สามารถรับบัตรคิวได้',
 };
 
+/** F-10 Summary copy for invalid date range (400 VALIDATION_FAILED). */
+export const SUMMARY_VALIDATION_FAILED: FriendlyMessage = {
+  en: 'Please choose a valid date range (from must be on or before to, up to 31 days).',
+  th: 'กรุณาเลือกช่วงวันที่ให้ถูกต้อง (วันเริ่มต้นต้องไม่เกินวันสิ้นสุด และไม่เกิน 31 วัน)',
+};
+
+/** Network failure copy (status 0 / NETWORK_ERROR). */
+export const NETWORK_FAILURE: FriendlyMessage = {
+  en: 'Unable to reach the server. Please check your connection and try again.',
+  th: 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่อีกครั้ง',
+};
+
 const FALLBACK: FriendlyMessage = {
   en: 'Something went wrong. Please try again.',
   th: 'เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง',
 };
 
 export function messageFor(code: string | undefined): FriendlyMessage {
+  if (code === 'NETWORK_ERROR') return NETWORK_FAILURE;
   return (code && MESSAGES[code]) || FALLBACK;
 }
 
@@ -109,6 +122,13 @@ export function messageForJoin(code: string | undefined): FriendlyMessage {
 
 /** Same map as messageFor, with the service-desk FORBIDDEN sentence from the F-03 contract. */
 export function messageForDesk(code: string | undefined): FriendlyMessage {
+  if (code === 'FORBIDDEN') return DESK_FORBIDDEN;
+  return messageFor(code);
+}
+
+/** Same map as messageFor, with F-10 summary-specific validation and assignment copy. */
+export function messageForSummary(code: string | undefined): FriendlyMessage {
+  if (code === 'VALIDATION_FAILED') return SUMMARY_VALIDATION_FAILED;
   if (code === 'FORBIDDEN') return DESK_FORBIDDEN;
   return messageFor(code);
 }
