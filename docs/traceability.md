@@ -34,7 +34,7 @@ Version 2.0 (27 Nov 2026; 1.2 26 Nov 2026; 1.1 7 Nov 2026). Version 2.0 is the D
 | FR-08 | F-06 Public board | 2 | AC-47..AC-49 | TEST-47..TEST-49 (E2E-04) | `f06-board.spec.ts`; `e2e/sprint2-board.spec.ts` | Passed (R2) | `v0.4.0-sprint2` |
 | FR-09 | F-07 Counters (+ F-03 v2) | 2 | AC-42..AC-46, AC-49 | TEST-42..TEST-46, TEST-49 | `f07-counters.spec.ts`; `e2e/sprint2-board.spec.ts` | Passed (R2) | `v0.4.0-sprint2` |
 | FR-10 | F-09 Priority lane | 3 | AC-55..AC-60 | TEST-55..TEST-60, UT-07, UT-08 | `f09-priority.spec.ts`; `priority-age.spec.ts`; `priority-ordering-policy.spec.ts`; TEST-60 manual | AC-55..AC-59 Passed (CI PR #56); AC-60 Planned (manual on rc1) | `v0.5.0-rc1` |
-| FR-11 | F-10 Service summary | 3 | AC-61..AC-65 | TEST-61..TEST-65 | not written (`f10-summary.spec.ts` planned) | Planned | `v1.0.0` |
+| FR-11 | F-10 Service summary | 3 | AC-61..AC-65 | TEST-61..TEST-65, UT-09 | `f10-summary.spec.ts`; `date-range.spec.ts`; TEST-65 manual (D-33) | AC-61..AC-64 Passed (`fb74d35`); AC-65 Planned (manual on `v1.0.0`) | `v1.0.0` |
 | FR-12 | F-08 Open/close, end-of-day | 2 | AC-50..AC-54 | TEST-50..TEST-54 | `f08-open-close.spec.ts`; TEST-54 manual | AC-50..AC-53 Passed (R2); AC-54 Planned (manual on the deployed release) | `v0.4.0-sprint2` |
 | FR-13 | F-03 Service desk | 1 | AC-19, AC-30 | TEST-19, TEST-30 | `f03-service-desk.spec.ts`; `e2e/sprint1-journey.spec.ts` | Passed (R2) | `v0.1.0-sprint1` |
 
@@ -153,7 +153,11 @@ Contracts: `docs/sprints/sprint-3/README.md`; tests: `docs/sprints/sprint-3/sts.
 | AC-58 | P1..P4, R1, R2 → P1, P2, P3, R1, P4, R2 (limit 3) | BR-14 | F-09 | API + UT-08 | TEST-58 | Passed (CI PR #56) |
 | AC-59 | Two operators call concurrently: distinct entries, no 500, order still holds | BR-14 | F-09 | API | TEST-59 | Passed (CI PR #56) |
 | AC-60 | UI: Priority badge on `/my-ticket`, `/operator`, `/board` | FR-10 | F-09 | Manual | TEST-60 | Planned (manual on rc1) |
-| AC-61..AC-65 | Service summary numbers, empty range, validation, access, UI | FR-11 | F-10 | API, E2E or manual | TEST-61..TEST-65 | Planned |
+| AC-61 ★TDD | Fixed entries over 2 days on D → exact counts and rounded averages | FR-11 | F-10 | API + DB | TEST-61 | Passed (`fb74d35`); red `518e623`, green `fb74d35` |
+| AC-62 | Range with no entries → counts 0 and both averages `null` | FR-11 | F-10 | API | TEST-62 | Passed (`fb74d35`) |
+| AC-63 | Missing/invalid date, `from > to`, span > 31 days → 400; 31-day span → 200; check order enforced | FR-11 | F-10 | API + UT-09 | TEST-63 | Passed (`fb74d35`) |
+| AC-64 | Unassigned operator → 403; customer → 403; no session → 401; unknown queue → 404 | FR-11, NFR-01 | F-10 | API | TEST-64 | Passed (`fb74d35`) |
+| AC-65 | UI: `/operator/summary` table matches API for chosen queue and range | FR-11 | F-10 | Manual (D-33) | TEST-65 | Planned (manual on deployed `v1.0.0`, D-33) |
 | AC-66 | Access sweep over every endpoint of Sprints 1 to 3 | NFR-01 | F-11 | API | TEST-66 | Planned |
 | AC-67 | p95 join latency < 500 ms over 50 joins by 50 customers | NFR-06 | F-11 | Measurement | TEST-67 | Planned |
 | AC-68 | Entry survives the next redeploy (`GET /api/entries/:id`) | NFR-04 | F-11 | Deployed check | TEST-68 | Planned |

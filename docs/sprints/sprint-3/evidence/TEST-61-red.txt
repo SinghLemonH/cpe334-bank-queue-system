@@ -1,0 +1,77 @@
+﻿
+> @queue-system/api@0.1.0 test
+> jest --config jest.config.ts --runInBand test/integration/f10-summary.spec.ts test/unit/date-range.spec.ts --no-color
+
+node.exe : FAIL test/integration/f10-summary.spec.ts (10.151 s)
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (FAIL test/integ...c.ts (10.151 s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  ● F-10 Service summary (integration) › TEST-61 (AC-61, FR-11) [TDD]: returns exact counts and rounded averages over 
+inclusive date range for the queue
+
+    expected 200 "OK", got 404 "Not Found"
+
+      152 |       .get('/api/queues/D/summary?from=2026-12-01&to=2026-12-02')
+      153 |       .set('Cookie', `sid=${tellerSid}`)
+    > 154 |       .expect(200);
+          |        ^
+      155 |
+      156 |     expect(Object.keys(res.body).sort()).toEqual([
+      157 |       'averageServiceSeconds',
+
+      at Object.<anonymous> (test/integration/f10-summary.spec.ts:154:8)
+      ----
+      at Test._assertStatus (../../node_modules/supertest/lib/test.js:404:14)
+      at ../../node_modules/supertest/lib/test.js:460:13
+      at Test._assertFunction (../../node_modules/supertest/lib/test.js:437:13)
+      at Test.assert (../../node_modules/supertest/lib/test.js:302:23)
+      at localAssert (../../node_modules/supertest/lib/test.js:220:38)
+      at Server.<anonymous> (../../node_modules/supertest/lib/test.js:227:13)
+
+  ● F-10 Service summary (integration) › TEST-63 (AC-63, FR-11) [TDD]: validates query dates, order, 31-day span, and 
+rejection check order
+
+    expected 400 "Bad Request", got 404 "Not Found"
+
+      196 |         .get(`/api/queues/D/summary?${qs}`)
+      197 |         .set('Cookie', `sid=${tellerSid}`)
+    > 198 |         .expect(400);
+          |          ^
+      199 |       expect(res.body.error.code).toBe('VALIDATION_FAILED');
+      200 |     }
+      201 |
+
+      at Object.<anonymous> (test/integration/f10-summary.spec.ts:198:10)
+      ----
+      at Test._assertStatus (../../node_modules/supertest/lib/test.js:404:14)
+      at ../../node_modules/supertest/lib/test.js:460:13
+      at Test._assertFunction (../../node_modules/supertest/lib/test.js:437:13)
+      at Test.assert (../../node_modules/supertest/lib/test.js:302:23)
+      at localAssert (../../node_modules/supertest/lib/test.js:220:38)
+      at Server.<anonymous> (../../node_modules/supertest/lib/test.js:227:13)
+
+FAIL test/unit/date-range.spec.ts
+  ● Test suite failed to run
+
+    [96mtest/unit/date-range.spec.ts[0m:[93m6[0m:[93m8[0m - [91merror[0m[90m TS2307: [0mCannot find module 
+'../../src/domain/date-range' or its corresponding type declarations.
+
+    [7m6[0m } from '../../src/domain/date-range';
+    [7m [0m [91m       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+Test Suites: 2 failed, 2 total
+Tests:       2 failed, 2 total
+Snapshots:   0 total
+Time:        10.867 s
+Ran all test suites matching /test\\integration\\f10-summary.spec.ts|test\\unit\\date-range.spec.ts/i.
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path C:\dev\cpe334-bank-queue-system\apps\api
+npm error workspace @queue-system/api@0.1.0
+npm error location C:\dev\cpe334-bank-queue-system\apps\api
+npm error command failed
+npm error command C:\Windows\system32\cmd.exe /d /s /c jest --config jest.config.ts --runInBand 
+test/integration/f10-summary.spec.ts test/unit/date-range.spec.ts --no-color

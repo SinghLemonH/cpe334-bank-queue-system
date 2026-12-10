@@ -18,13 +18,16 @@ Status words: **Planned** (designed, not written) → **In progress** → **Impl
 | TEST-58 | AC-58 | API + unit | f09-priority.spec.ts, priority-ordering-policy.spec.ts | Passed |
 | TEST-59 | AC-59 | API (concurrency) | f09-priority.spec.ts | Passed, or Planned with the reason disclosed |
 | TEST-60 | AC-60 | Manual | `docs/sprints/sprint-3/evidence/manual-checks.md` | Passed on the deployed `v0.5.0-rc1` |
-| TEST-61..TEST-65 | AC-61..AC-65 | API + DB / E2E or Manual | `apps/api/test/integration/f10-summary.spec.ts` | Planned |
+| TEST-61 ★, UT-09 | AC-61, AC-63 | API + DB + unit | `apps/api/test/integration/f10-summary.spec.ts`, `apps/api/test/unit/date-range.spec.ts` | Passed (TDD red `518e623` / green `fb74d35`) |
+| TEST-62..TEST-64 | AC-62..AC-64 | API + DB | `apps/api/test/integration/f10-summary.spec.ts` | Passed (`fb74d35`) |
+| TEST-65 | AC-65 | Manual (D-33) | deployed `v1.0.0` check (S3-6) | Planned (manual on deployed `v1.0.0`, D-33) |
 | TEST-66..TEST-70 | AC-66..AC-70 | see section 2.3 | various | Planned |
 
 ### 1.1 TDD plan
 | Rule | Test(s) | Red evidence | Green evidence | Issue |
 |---|---|---|---|---|
 | BR-14 priority before regular (AC-57) | TEST-57 + UT-08 | `docs/sprints/sprint-3/evidence/TEST-57-red.txt` | `TEST-57-green.txt` | S3-1 |
+| FR-11 service summary aggregation & date range (AC-61, AC-63) | TEST-61 + TEST-63 + UT-09 | `docs/sprints/sprint-3/evidence/TEST-61-red.txt` (`518e623`) | `TEST-61-green.txt` (`fb74d35`) | #59 (S3-3) |
 
 ## 2. Test cases
 

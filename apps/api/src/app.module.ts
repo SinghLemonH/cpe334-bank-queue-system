@@ -11,6 +11,7 @@ import { CounterModule } from './modules/counter.module';
 import { QueueModule } from './modules/queue.module';
 import { ServiceDeskModule } from './modules/service-desk.module';
 import { LifecycleModule } from './modules/lifecycle.module';
+import { SummaryModule } from './modules/summary.module';
 
 @Module({
   imports: [
@@ -30,6 +31,7 @@ import { LifecycleModule } from './modules/lifecycle.module';
     QueueModule,
     ServiceDeskModule,
     LifecycleModule,
+    SummaryModule,
   ],
   controllers: [HealthController, ReadyController, VersionController],
 })

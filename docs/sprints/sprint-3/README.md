@@ -8,7 +8,7 @@
 | Feature | Requirements | AC | Tests | Issue | Status at Deliverable 2 (29 Nov) |
 |---|---|---|---|---|---|
 | F-09 Priority lane | FR-10; BR-14, BR-15; D-12 | AC-55..AC-60 | TEST-55..TEST-60, UT-07, UT-08 | S3-1 (author A, reviewer B) | **Must be implemented and tested** |
-| F-10 Service summary | FR-11 | AC-61..AC-65 | TEST-61..TEST-65 | after 29 Nov (author A) | Planned |
+| F-10 Service summary | FR-11 | AC-61..AC-65 | TEST-61..TEST-65, UT-09 | #59 / S3-3 (author A, reviewer B) | Implemented (`feature/F-10-summary`; AC-61..64 Passed, AC-65 manual per D-33) |
 | F-11 Hardening | NFR-01, NFR-04, NFR-06; regression | AC-66..AC-70 | TEST-66..TEST-70 | after 29 Nov (author B) | Planned |
 
 TDD item: **AC-57 / TEST-57 + UT-08** (priority before regular). F-09 starts only after the Sprint 2 release (`v0.4.0-sprint2`) so the Sprint 2 release stays identifiable without Sprint 3 code.
