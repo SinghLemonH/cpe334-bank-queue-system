@@ -1,0 +1,18 @@
+﻿
+> @queue-system/api@0.1.0 test
+> jest --config jest.config.ts --runInBand test/integration/f10-summary.spec.ts test/unit/date-range.spec.ts --no-color
+
+node.exe : PASS test/integration/f10-summary.spec.ts (6.953 s)
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (PASS test/integ...ec.ts (6.953 s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+PASS test/unit/date-range.spec.ts
+
+Test Suites: 2 passed, 2 total
+Tests:       7 passed, 7 total
+Snapshots:   0 total
+Time:        7.315 s, estimated 11 s
+Ran all test suites matching /test\\integration\\f10-summary.spec.ts|test\\unit\\date-range.spec.ts/i.

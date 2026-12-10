@@ -225,4 +225,55 @@ describe('F-10 Service summary (integration)', () => {
       .expect(403);
     expect(customerBad.body.error.code).toBe('FORBIDDEN');
   });
+
+  it('TEST-62 (AC-62, FR-11): returns zero counts and null averages when no entries exist in range', async () => {
+    const tellerSid = await login('teller1');
+    const res = await request(server())
+      .get('/api/queues/D/summary?from=2026-12-10&to=2026-12-12')
+      .set('Cookie', `sid=${tellerSid}`)
+      .expect(200);
+
+    expect(res.body).toEqual({
+      queueCode: 'D',
+      from: '2026-12-10',
+      to: '2026-12-12',
+      servedCount: 0,
+      averageWaitSeconds: null,
+      averageServiceSeconds: null,
+      noShowCount: 0,
+      cancelCount: 0,
+    });
+  });
+
+  it('TEST-64 (AC-64, FR-11): enforces 401 unauthenticated, 403 customer/unassigned operator, and 404 unknown queue', async () => {
+    const tellerSid = await login('teller1');
+    const loanSid = await login('loanofficer1');
+    const customerSid = await login('customer1');
+    const validQs = 'from=2026-12-01&to=2026-12-01';
+
+    // No session -> 401
+    const unauth = await request(server()).get(`/api/queues/D/summary?${validQs}`).expect(401);
+    expect(unauth.body.error.code).toBe('UNAUTHENTICATED');
+
+    // Customer -> 403
+    const cust = await request(server())
+      .get(`/api/queues/D/summary?${validQs}`)
+      .set('Cookie', `sid=${customerSid}`)
+      .expect(403);
+    expect(cust.body.error.code).toBe('FORBIDDEN');
+
+    // Unassigned operator (loanofficer1 on D) -> 403
+    const unassigned = await request(server())
+      .get(`/api/queues/D/summary?${validQs}`)
+      .set('Cookie', `sid=${loanSid}`)
+      .expect(403);
+    expect(unassigned.body.error.code).toBe('FORBIDDEN');
+
+    // Unknown queue Z as teller1 -> 404
+    const unknown = await request(server())
+      .get(`/api/queues/Z/summary?${validQs}`)
+      .set('Cookie', `sid=${tellerSid}`)
+      .expect(404);
+    expect(unknown.body.error.code).toBe('NOT_FOUND');
+  });
 });
