@@ -1,6 +1,6 @@
 # Known limitations
 
-Updated 27 Nov 2026 for the Deliverable 2 release candidate (`v0.5.0-rc1`: Sprint 1, Sprint 2 and F-09). The Sprint 1 list is kept below as it was written, with a note where a later sprint removed the limitation.
+Updated 10 Dec 2026 for the final release `v1.0.0` (27 Nov 2026: release candidate `v0.5.0-rc1`). The Sprint 1 list is kept below as it was written, with a note where a later sprint removed the limitation.
 
 These are things the release does not do. They are not defects in the rules that were implemented.
 
@@ -10,18 +10,32 @@ Decisions that stay in the decision log, and are not limitations:
 - An active entry from an earlier Bangkok date does not block the customer or the operator today (D-13). End-of-day expires only **today's** WAITING and CALLED entries (D-27); entries from earlier days are left as they are.
 - End-of-day does not touch a SERVING entry (D-27); the operator completes it.
 
-## At the release candidate (`v0.5.0-rc1`)
+## At the final release (`v1.0.0`, updated 10 Dec 2026)
 
 | ID | Limitation | Effect | Workaround or plan |
 |---|---|---|---|
-| DEF-02 | A join that commits while end-of-day is running can leave one WAITING entry after end-of-day finishes (the join started before the queue was closed). | The queue is closed, but one ticket stays WAITING. | Run end-of-day again; it expires the leftover. Accepted, not fixed in scope (`docs/sprints/sprint-3/remaining-work.md`). |
-| F-10 | No service summary yet (FR-11). | `/operator/summary` and `GET /api/queues/:code/summary` do not exist. | Planned for 30 Nov. |
-| F-11 | No full access sweep (AC-66), no latency measurement (NFR-06, AC-67), no per-screen error and empty state checklist (AC-69). | Sprint 1 and Sprint 2 endpoints are covered by TEST-06; the latency target is not measured. | Planned for 30 Nov to 12 Dec. |
-| Q-01, Q-02 | The priority age (60), streak limit (3) and no-show grace (2 minutes) are working defaults; no answer from the TA yet. | The rules may change. | All three are environment variables (`PRIORITY_AGE`, `PRIORITY_STREAK_LIMIT`, `NO_SHOW_GRACE_MINUTES`). |
+| UI-01..UI-07 | Seven UI states show English text only (AC-69, TEST-69): loading on `/login` ("Signing in..."), `/queues`, `/my-ticket`, `/operator`; empty on `/queues` ("No service queues are available."), `/my-ticket` ("You have no ticket today."), `/operator` ("No queues are assigned to you."). | The state is shown and understandable, but the Thai line is missing. Every error state is bilingual; `/operator/summary` and `/board` are complete. Severity Low. AC-69 is reported as **Incomplete**. | No UI fixes in the final week (D-33). Evidence: `docs/sprints/sprint-3/evidence/TEST-69-checklist.md`. |
+| DEF-02 | A join that commits while end-of-day is running can leave one WAITING entry after end-of-day finishes (the join started before the queue was closed). | The queue is closed, but one ticket stays WAITING. | Run end-of-day again; it expires the leftover. Accepted, not fixed in scope. |
+| Q-01, Q-02 | The priority age (60), streak limit (3) and no-show grace (2 minutes) are working defaults; see the SRS section 11 for the TA answer status. | The rules may change. | All three are environment variables (`PRIORITY_AGE`, `PRIORITY_STREAK_LIMIT`, `NO_SHOW_GRACE_MINUTES`). |
+| Manual UI checks | AC-41 (no-show button), AC-54 (open/close and end-of-day), AC-60 (priority badge) and AC-65 (summary page, D-33) are checked by hand on the deployed `v1.0.0`, not by an automated test. | | Their rules are covered by passing API and unit tests (AC-37..AC-40, AC-50..AC-53, AC-55..AC-59, AC-61..AC-64). |
+| Latency | NFR-06 was measured on a local stack (p95 13.1 ms, TEST-67), not on Cloud Run + Supabase. | The production number is unknown; a cold start or the database round trip can be slower. | The measurement script is local only by design (it creates test users). |
 | People ahead | For a REGULAR ticket, people ahead counts every waiting PRIORITY ticket, so it is an estimate: the anti-starvation rule can call a REGULAR ticket earlier (SRS A-06 v2). | The number can drop by more than one at a time. | Accepted by design. |
-| Manual UI checks | AC-41 (no-show button), AC-54 (open/close and end-of-day screens) and AC-60 (priority badge) are checked by hand on the deployed release, not by an automated test. | | Their rules are covered by passing API and unit tests. |
 | Board refresh | `/board`, `/my-ticket` and `/operator` update by polling (every 5 seconds); there is no push channel (A-07). | Up to a few seconds of delay. | Accepted. |
 | CSRF | No CSRF token; state-changing requests rely on the `SameSite=Lax` session cookie (SDS 5.5). | | Hardening option. |
+| Rate limiting | The API has no request throttling (no `@nestjs/throttler`). | Login and join can be called repeatedly by a signed-in or anonymous client. | Hardening option; Cloud Run limits instances. |
+
+Removed since the release candidate: **F-10** (service summary, done in PR #63) and **F-11** (access sweep TEST-66, latency TEST-67 and the AC-69 checklist, done in PR-2 for #60).
+
+## Technical debt (final)
+
+| ID | Debt | Where | Why it was left |
+|---|---|---|---|
+| TD-01 | `callNext` relies on the row lock inside its transaction and does not also check that the `UPDATE` changed a row (`start` and `complete` do). | `apps/api/src/application/service-desk.service.ts` | Recorded in the PR #20 review; covered by the concurrency tests TEST-24 and TEST-59. |
+| TD-02 | Prettier is configured but not enforced in CI; several files are not formatted. | repository | Formatting only; enforcing it now would touch many files right before the release. |
+| TD-03 | The API workspace has no lint script; only the web app runs `next lint` (deprecated in Next 15, to be moved to the ESLint CLI). | `apps/api/package.json`, `apps/web` | Type checking (`nest build`, `tsc`) and tests run in CI. |
+| TD-04 | `dotenv.config()` reads `.env` from the current directory, so workspace scripts run from `apps/api` do not see the root `.env` unless the variables are exported in the shell. | `apps/api/src/main.ts`, `data-source.ts`, seeds | Documented in the README; CI and Cloud Run set the variables directly. |
+| TD-05 | The UI-state capture (`apps/web/ui-states/`) and the latency script are run by hand and are not part of CI. | `apps/web/ui-states/`, `scripts/latency.mjs` | Manual evidence by decision (D-33); the latency script creates users and must stay local. |
+| TD-06 | UI-01..UI-07 (above): seven untranslated loading and empty texts. | `apps/web/src/app/...` | D-33. |
 
 ## Not in Sprint 1 (written 8 Nov 2026)
 
@@ -39,4 +53,4 @@ No Sprint 2 acceptance criterion was moved to Sprint 3. AC-41 and AC-54 are manu
 
 ## Residual note from review of F-03
 
-`callNext` relies on the row lock inside its transaction and does not also check that the `UPDATE` changed a row. `start` and `complete` do that check. The review on PR #20 recorded this and did not block the merge.
+Moved to the technical debt table above as TD-01.
